@@ -1,0 +1,68 @@
+
+# Etapas del pipeline
+stages:
+  - instalacion
+  - validacion
+  - pruebas
+  - construccion
+  - docker
+  - despliegue
+
+# 1. Instalacion de dependencias
+instalar_dependencias:
+  stage: instalacion
+  image: node:22-alpine
+  script:
+    - npm ci
+    - echo "Dependencias instaladas correctamente"
+
+# 2. Validacion del codigo
+validar_codigo:
+  stage: validacion
+  image: node:22-alpine
+  script:
+    - npm ci
+    - node --check src/app.js
+    - echo "Codigo validado correctamente"
+
+# 3. Ejecucion de pruebas
+ejecutar_pruebas:
+  stage: pruebas
+  image: node:22-alpine
+  script:
+    - npm ci
+    - npm test
+
+# 4. Construccion del proyecto
+construir_proyecto:
+  stage: construccion
+  image: node:22-alpine
+  script:
+    - npm ci
+    - npm run build
+    - echo "Proyecto construido correctamente"
+
+# 5. Construccion de imagen Docker
+construir_docker:
+  stage: docker
+  image: docker:cli
+  services:
+    - name: docker:dind
+      alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  script:
+    - docker build -t inventario-express:1.0 .
+    - docker images
+    - echo "Imagen Docker construida correctamente"
+
+# 6. Despliegue simulado
+despliegue_simulado:
+  stage: despliegue
+  image: alpine:latest
+  script:
+    - echo "Iniciando despliegue de Inventario Express..."
+    - echo "Verificando imagen Docker..."
+    - echo "Desplegando version 1.0 en ambiente de pruebas..."
+    - echo "Despliegue simulado completado correctamente"
