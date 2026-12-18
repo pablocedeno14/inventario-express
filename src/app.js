@@ -298,7 +298,7 @@ app.get('/', (req, res) => {
 
         <section class="hero">
             <div class="hero-content">
-                <div class="tag">GESTIÓN INTELIGENTE DE INVENTARIO</div>
+                <div class="tag">GESTIÓN INTELIGENTE DE INVENTARIO • CI/CD ACTIVO</div>
 
                 <h1>Inventario <span>Express</span></h1>
 
