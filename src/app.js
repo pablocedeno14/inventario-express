@@ -306,6 +306,7 @@ app.get('/', (req, res) => {
                     Administra y consulta tus productos de manera
                     sencilla. Una solución rápida y confiable
                     para mantener tu inventario organizado.
+                    Versión de prueba: despliegue automático CI/CD con GitHub Actions.
                 </p>
 
                 <div class="buttons">
